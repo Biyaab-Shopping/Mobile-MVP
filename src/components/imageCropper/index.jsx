@@ -23,9 +23,9 @@ function ImageEditorCore(props) {
   const {
     minimumCropDimensions = { width: 100, height: 100 },
     fixedAspectRatio = 0.66666666666,
-    onEditingCancel = () => {},
-    // onEditingComplete = () => {},
-    onCropChnage = () => {},
+    onEditingCancel = null, //() => {},
+    onEditingComplete = null, //() => {},
+    onCropChnage = null, //() => {},
     imageUri = null,
   } = props;
   const [imageData, setImageData] = useRecoilState(imageDataState);
@@ -43,11 +43,13 @@ function ImageEditorCore(props) {
   const changedCrop = useChangedCrop();
 
   const onCropChangeComplete = async () => {
-    await new Promise((resolve) => setTimeout(() => resolve(), 100));
-    const cropResult = await changedCrop();
-    console.log("crop result:", cropResult);
-    await new Promise((resolve) => setTimeout(() => resolve(), 400));
-    onCropChnage(cropResult);
+    if (onCropChnage !== null) {
+      await new Promise((resolve) => setTimeout(() => resolve(), 100));
+      const cropResult = await changedCrop();
+      // console.log("crop result:", cropResult);
+      await new Promise((resolve) => setTimeout(() => resolve(), 400));
+      onCropChnage(cropResult);
+    }
   };
 
   useEffect(() => {
@@ -56,7 +58,7 @@ function ImageEditorCore(props) {
 
   useEffect(() => {
     if (!processing && ready) {
-      console.log("crop size:", cropSize);
+      // console.log("crop size:", cropSize);
       onCropChangeComplete();
     }
   }, [cropStateString]);
@@ -93,6 +95,11 @@ function ImageEditorCore(props) {
   // const onSave = () => {
   //   onEditingComplete(imageData);
   // };
+  const onSave = (image) => {
+    if (onEditingComplete !== null) {
+      onEditingComplete(image);
+    }
+  };
 
   useEffect(() => {
     initialise().catch(console.error);
@@ -104,17 +111,19 @@ function ImageEditorCore(props) {
         minimumCropDimensions,
         fixedAspectRatio,
         onBackPress,
-        // onSave,
+        onSave,
         imageUri,
       }}
     >
       {/* <StatusBar hidden={true} /> */}
-      <ImageEditorView />
+      <ImageEditorView
+        controlBarVisible={!onEditingCancel && !onEditingComplete}
+      />
     </EditorContext.Provider>
   );
 }
 
-export function ImageEditorView() {
+export function ImageEditorView({ controlBarVisible }) {
   const [ready] = useRecoilState(readyState);
   const [processing] = useRecoilState(processingState);
 
@@ -122,7 +131,7 @@ export function ImageEditorView() {
     <>
       {ready ? (
         <View style={styles.container}>
-          <ControlBar />
+          {controlBarVisible && <ControlBar />}
           <EditingWindow />
         </View>
       ) : null}
@@ -133,11 +142,16 @@ export function ImageEditorView() {
 
 export function ImageEditor(props) {
   return (
-    <Modal visible={true} style={{ flex: 1, zIndex: 1 }}>
+    // <Modal visible={true} style={{ flex: 1, zIndex: 1 }}>
+    //   <RecoilRoot>
+    //     <ImageEditorCore {...props} />
+    //   </RecoilRoot>
+    // </Modal>
+    <View className={`w-full h-full ${props.className}`}>
       <RecoilRoot>
         <ImageEditorCore {...props} />
       </RecoilRoot>
-    </Modal>
+    </View>
   );
 }
 

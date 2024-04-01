@@ -4,7 +4,7 @@ export default function ImageCropper({ uri, onCancelCrop }) {
   return (
     <ImageEditor
       imageUri={uri}
-      fixedAspectRatio={4 / 3}
+      fixedAspectRatio={null}
       minimumCropDimensions={{
         width: 50,
         height: 50,
@@ -13,9 +13,9 @@ export default function ImageCropper({ uri, onCancelCrop }) {
         console.log("onEditingCancel");
         onCancelCrop();
       }}
-      onEditingComplete={(image) => {
-        console.log(image);
-      }}
+      // onEditingComplete={(image) => {
+      //   console.log(image);
+      // }}
       onCropChnage={(image) => {
         console.log("crop is changed: ", image);
       }}

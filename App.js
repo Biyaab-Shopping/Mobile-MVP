@@ -6,7 +6,7 @@ import "react-native-gesture-handler";
 
 import Header from "./src/components/Header";
 import SearchInput from "./src/components/Input";
-import ImageUpload from "./src/components/imageUpload";
+import ImageSearch from "./src/components/ImageSearch";
 
 import lensIcon from "./assets/images/lens.png";
 import mapImage from "./assets/images/map.png";
@@ -57,7 +57,7 @@ export default function App() {
           ></Image>
         </View>
       )}
-      {mode !== "text" && <ImageUpload onToogleMode={onToogleMode} />}
+      {mode !== "text" && <ImageSearch onToogleMode={onToogleMode} />}
       <StatusBar style={mode === "text" ? "auto" : "light"} hidden />
     </View>
   );

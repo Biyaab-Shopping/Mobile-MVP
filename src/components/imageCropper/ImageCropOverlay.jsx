@@ -40,12 +40,17 @@ const ImageCropOverlay = () => {
     const { width, height } = imageBounds;
     const imageAspectRatio = width / height;
 
-    if (fixedAspectRatio < imageAspectRatio) {
-      newSize.height = height;
-      newSize.width = height * fixedAspectRatio;
+    console.log("fixedAspectRatio", fixedAspectRatio);
+    if (fixedAspectRatio !== null && fixedAspectRatio !== undefined) {
+      if (fixedAspectRatio < imageAspectRatio) {
+        newSize.height = height;
+        newSize.width = height * fixedAspectRatio;
+      } else {
+        newSize.width = width;
+        newSize.height = width / fixedAspectRatio;
+      }
     } else {
-      newSize.width = width;
-      newSize.height = width / fixedAspectRatio;
+      newSize = { width, height };
     }
 
     setCropSize(newSize);
@@ -115,15 +120,19 @@ const ImageCropOverlay = () => {
   const getTargetCropFrameBounds = ({ translationX, translationY }) => {
     let x = 0;
     let y = 0;
-
-    if (translationX && translationY) {
-      if (translationX < translationY) {
-        x = (isLeft ? -1 : 1) * translationX;
-        y = x / fixedAspectRatio;
-      } else {
-        y = (isTop ? -1 : 1) * translationY;
-        x = y * fixedAspectRatio;
+    if (fixedAspectRatio !== null && fixedAspectRatio !== undefined) {
+      if (translationX && translationY) {
+        if (translationX < translationY) {
+          x = (isLeft ? -1 : 1) * translationX;
+          y = x / fixedAspectRatio;
+        } else {
+          y = (isTop ? -1 : 1) * translationY;
+          x = y * fixedAspectRatio;
+        }
       }
+    } else {
+      x = (isLeft ? -1 : 1) * translationX;
+      y = (isTop ? -1 : 1) * translationY;
     }
 
     return { x, y };
@@ -165,12 +174,15 @@ const ImageCropOverlay = () => {
   const checkResizeBounds = ({ translationX, translationY }) => {
     let { width: maxWidth, height: maxHeight } = imageBounds;
     const { width: minWidth, height: minHeight } = minimumCropDimensions;
+    console.log("debug", maxHeight, maxWidth, minWidth, minHeight);
 
-    const height = maxWidth / fixedAspectRatio;
-    if (maxHeight > height) maxHeight = height;
+    if (fixedAspectRatio !== null && fixedAspectRatio !== undefined) {
+      const height = maxWidth / fixedAspectRatio;
+      if (maxHeight > height) maxHeight = height;
 
-    const width = maxHeight * fixedAspectRatio;
-    if (maxWidth > width) maxWidth = width;
+      const width = maxHeight * fixedAspectRatio;
+      if (maxWidth > width) maxWidth = width;
+    }
 
     const { x, y } = getTargetCropFrameBounds({ translationX, translationY });
     const animatedWidth = cropSize.width + x;
@@ -178,20 +190,35 @@ const ImageCropOverlay = () => {
     let finalHeight = animatedHeight;
     let finalWidth = animatedWidth;
 
-    if (animatedHeight > maxHeight) {
-      finalHeight = maxHeight;
-      finalWidth = finalHeight * fixedAspectRatio;
-    } else if (animatedHeight < minHeight) {
-      finalHeight = minHeight;
-      finalWidth = finalHeight * fixedAspectRatio;
-    }
+    if (fixedAspectRatio !== null && fixedAspectRatio !== undefined) {
+      if (animatedHeight > maxHeight) {
+        finalHeight = maxHeight;
+        finalWidth = finalHeight * fixedAspectRatio;
+      } else if (animatedHeight < minHeight) {
+        finalHeight = minHeight;
+        finalWidth = finalHeight * fixedAspectRatio;
+      }
 
-    if (animatedWidth > maxWidth) {
-      finalWidth = maxWidth;
-      finalHeight = maxHeight;
-    } else if (animatedWidth < minWidth) {
-      finalWidth = minWidth;
-      finalHeight = finalWidth / fixedAspectRatio;
+      if (animatedWidth > maxWidth) {
+        finalWidth = maxWidth;
+        finalHeight = maxHeight;
+      } else if (animatedWidth < minWidth) {
+        finalWidth = minWidth;
+        finalHeight = finalWidth / fixedAspectRatio;
+      }
+    } else {
+      if (animatedHeight > maxHeight) {
+        finalHeight = maxHeight;
+      } else if (animatedHeight < minHeight) {
+        finalHeight = minHeight;
+      }
+
+      if (animatedWidth > maxWidth) {
+        finalWidth = maxWidth;
+        finalHeight = maxHeight;
+      } else if (animatedWidth < minWidth) {
+        finalWidth = minWidth;
+      }
     }
 
     setAccumulatedPan({
