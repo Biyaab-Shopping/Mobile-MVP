@@ -1,20 +1,64 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from "react";
+
+import { StatusBar } from "expo-status-bar";
+import { Image, Pressable, Text, View } from "react-native";
+import "react-native-gesture-handler";
+
+import Header from "./src/components/Header";
+import SearchInput from "./src/components/Input";
+import ImageUpload from "./src/components/imageUpload";
+
+import lensIcon from "./assets/images/lens.png";
+import mapImage from "./assets/images/map.png";
+import "./assets/main.css";
 
 export default function App() {
+  const [searchProduct, setSearchProduct] = useState("");
+  const [mode, setMode] = useState("text");
+
+  const onToogleMode = () => {
+    setMode(mode === "text" ? "image" : "text");
+  };
+
+  const onHandleSearch = (value) => {
+    setSearchProduct(value);
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View className="w-full relative">
+      {mode === "text" && (
+        <>
+          <Header />
+          <View className="flex flex-row justify-center">
+            {mode === "text" && (
+              <SearchInput
+                className=""
+                onHandleSearch={onHandleSearch}
+                addiontionalButton={
+                  <Pressable onPress={onToogleMode}>
+                    <Image
+                      source={lensIcon}
+                      alt="zoom icon"
+                      className="w-[20px] h-[20px]"
+                    ></Image>
+                  </Pressable>
+                }
+              />
+            )}
+          </View>
+        </>
+      )}
+      {mode === "text" && searchProduct === "" && (
+        <View className="flex flex-row justify-center mt-[50px]">
+          <Image
+            source={mapImage}
+            alt="map image"
+            className="w-[350px] h-[175px]"
+          ></Image>
+        </View>
+      )}
+      {mode !== "text" && <ImageUpload onToogleMode={onToogleMode} />}
+      <StatusBar style={mode === "text" ? "auto" : "light"} hidden />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
