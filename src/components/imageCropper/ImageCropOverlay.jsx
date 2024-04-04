@@ -174,7 +174,6 @@ const ImageCropOverlay = () => {
   const checkResizeBounds = ({ translationX, translationY }) => {
     let { width: maxWidth, height: maxHeight } = imageBounds;
     const { width: minWidth, height: minHeight } = minimumCropDimensions;
-    console.log("debug", maxHeight, maxWidth, minWidth, minHeight);
 
     if (fixedAspectRatio !== null && fixedAspectRatio !== undefined) {
       const height = maxWidth / fixedAspectRatio;
