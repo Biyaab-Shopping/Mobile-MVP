@@ -1,14 +1,44 @@
-import React, { useState } from "react";
-import { View, Text } from "react-native";
-import * as ImagePicker from "expo-image-picker";
-import { Camera, CameraType } from "expo-camera";
-import ImageCropper from "./imageCropper";
+import React, { useContext, useState } from "react";
+import { useRecoilState } from "recoil";
 
+import { locationInfosState, ratesState } from "../store/store";
+
+import { HomePageContext } from "../context/home";
 import { ImageSearchContext } from "../context/imageSearch";
 
+import {
+  View,
+  Text,
+  Platform,
+  Alert,
+  ScrollView,
+  StatusBar,
+} from "react-native";
+import * as ImagePicker from "expo-image-picker";
+import { Camera, CameraType } from "expo-camera";
 import { IconButton } from "./IconButton";
 
-export default function ImageSearch({ onToogleMode, onSearch }) {
+import ImageCropper from "./imageCropper";
+import { fetchImageRelatedData } from "../store/action/shopping";
+import BottomDrawer from "./BottomDrawer/bottom-drawer";
+import ProductsPart from "./Products";
+
+export default function ImageSearch({ onToogleMode }) {
+  const {
+    loading,
+    setLoading,
+    displayData,
+    setDisplayData,
+    sorter,
+    setSorter,
+    sorterBy,
+    setSorterBy,
+    sorterByFunc,
+    loadingReset,
+  } = useContext(HomePageContext);
+  const [rates] = useRecoilState(ratesState);
+  const [locationInfos] = useRecoilState(locationInfosState);
+
   const [image, setImage] = useState(null);
   const [croppedImage, setCroppedImage] = useState(null);
   const [type, setType] = useState(CameraType.back);
@@ -31,10 +61,10 @@ export default function ImageSearch({ onToogleMode, onSearch }) {
       // quality: 1,
     });
 
-    console.log(result);
+    console.log(result.assets[0]);
 
     if (!result.canceled) {
-      setImage(result.assets[0].uri);
+      setImage(result.assets[0]);
     }
   };
 
@@ -45,8 +75,8 @@ export default function ImageSearch({ onToogleMode, onSearch }) {
   const takePicture = async () => {
     if (camera) {
       const data = await camera.takePictureAsync(null);
-      console.log(data.uri);
-      setImage(data.uri);
+      console.log(data);
+      setImage(data);
     }
   };
   const onCancelCrop = () => {
@@ -65,6 +95,37 @@ export default function ImageSearch({ onToogleMode, onSearch }) {
     setCroppedImage(imageData);
   };
 
+  const onSearch = async () => {
+    console.log(croppedImage);
+    const data = new FormData();
+
+    const uploadImageData = {
+      name: croppedImage.uri.split("/").slice(-1)[0],
+      // height: croppedImage.height,
+      // width: croppedImage.width,
+      // mimeType: "image/jpeg",
+      type: "image/jpeg",
+      uri:
+        Platform.OS === "ios"
+          ? croppedImage.uri.replace("file://", "")
+          : croppedImage.uri,
+    };
+    console.log(uploadImageData);
+    data.append("object", uploadImageData);
+    if (locationInfos.length === 0) {
+      Alert.alert("Note", "Please choose over one locaiton and then search.");
+      return;
+    }
+    fetchImageRelatedData(
+      loadingReset,
+      setLoading,
+      rates,
+      sorterByFunc,
+      locationInfos,
+      data
+    );
+  };
+
   return (
     <ImageSearchContext.Provider value={{}}>
       {/* <View className="absolute top-0 left-0 z-0"> */}
@@ -80,22 +141,33 @@ export default function ImageSearch({ onToogleMode, onSearch }) {
         ) : (
           <View className=" py-20 pb-[120px] px-5">
             <ImageCropper
-              uri={image}
+              image={image}
               onCancelCrop={onCancelCrop}
               onChangeCrop={onChangeCrop}
             />
+            <BottomDrawer>
+              <ScrollView className="w-full h-full">
+                <ProductsPart />
+              </ScrollView>
+            </BottomDrawer>
           </View>
         )}
 
         <View
-          className={`absolute top-0 left-0 w-full h-20 flex-row  items-center px-2 ${
-            image === null && "bg-[#8d8d8d30]"
+          className={`absolute top-[0px] pt-[10px] left-0 w-full h-20 flex-row  items-center px-2 ${
+            image === null && "bg-[#000000a0]"
           }`}
         >
           <IconButton
             type={image === null ? "Feather" : "MaterialIcons"}
             iconID={image === null ? "x" : "arrow-back"}
-            onPress={image === null ? onToogleMode : onCancelCrop}
+            onPress={
+              image === null
+                ? () => {
+                    onToogleMode();
+                  }
+                : onCancelCrop
+            }
           />
           <Text className="text-white text-[20px] font-bold mx-auto">
             Biyaab.com - Image Search
@@ -129,6 +201,7 @@ export default function ImageSearch({ onToogleMode, onSearch }) {
             </View>
           </View>
         )}
+        <StatusBar hidden={false} />
       </View>
     </ImageSearchContext.Provider>
   );

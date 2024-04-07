@@ -40,7 +40,6 @@ const ImageCropOverlay = () => {
     const { width, height } = imageBounds;
     const imageAspectRatio = width / height;
 
-    console.log("fixedAspectRatio", fixedAspectRatio);
     if (fixedAspectRatio !== null && fixedAspectRatio !== undefined) {
       if (fixedAspectRatio < imageAspectRatio) {
         newSize.height = height;

@@ -5,12 +5,12 @@ import countryData from "../../../constant/google-countries.json";
 import lensCountryData from "../../../constant/google-lens-countries.json";
 import currencyData from "../../../constant/currency-symbols-main.json";
 import _ from "lodash";
+import { Alert } from "react-native";
 
-export async function fetchData(
+export async function fetchProductsfromText(
   loadingReset,
   setLoading,
   searchName,
-  rateData,
   sorterByFunc,
   locationInfos = [],
   page = 1,
@@ -23,6 +23,7 @@ export async function fetchData(
       loadingReset();
       setLoading(true);
       for (let i = 0; i < locationInfos.length; i++) {
+        console.log(locationInfos[i]);
         const countryCode = countryData.find((el) =>
           el.country_name.includes(locationInfos[i].country)
         ).country_code;
@@ -30,7 +31,7 @@ export async function fetchData(
         try {
           response = await axios.get(
             `${setting.backend}/shopping/${countryCode}/${
-              locationInfos[i].locationName
+              locationInfos[i].pointName
             }/${encodeURIComponent(searchName)}?start=${
               (page - 1) * num
             }&num=${num}${tbs !== null ? `&tbs=${tbs}` : ""}`
@@ -41,17 +42,18 @@ export async function fetchData(
               ...el,
               rating: el.rating ? el.rating : 0,
               reviews: el.reviews ? el.reviews : 0,
-              usd_price: el.extracted_price
-                ? Number(
-                    (
-                      el.extracted_price / locationInfos[i].currencyInfo.rate
-                    ).toFixed(2)
-                  )
-                : "",
+              usd_price:
+                el.extracted_price !== null
+                  ? Number(
+                      (
+                        el.extracted_price / locationInfos[i].currency.rate
+                      ).toFixed(2)
+                    )
+                  : "",
               real_price: el.extracted_price
                 ? el.extracted_price.toString() +
                   " " +
-                  locationInfos[i].currencyInfo.name
+                  locationInfos[i].currency.name
                 : "",
               locationInfo: i + 1,
             };
@@ -60,19 +62,16 @@ export async function fetchData(
         } catch (error) {
           const errorMessage = error.response
             ? error.response.data.error
-            : `Google doesn't support "${locationInfos[i].locationName}".`;
+            : `Google doesn't support "${locationInfos[i].pointName}".`;
           console.log(errorMessage);
-          alert(errorMessage);
+          Alert.alert("Fetch Products Error", errorMessage);
         }
       }
     } catch (error) {
       console.log(error);
     } finally {
-      // setSearchResult({ shopping_results: data });
-      // setTimeout(() => {
       sorterByFunc(data);
       setLoading(false);
-      // }, 150);
     }
   }
 }
@@ -83,96 +82,77 @@ export async function fetchImageRelatedData(
   rateData,
   sorterByFunc,
   locationInfos = [],
-  image
+  sendData
 ) {
   let data = [];
-  if (image !== null) {
-    try {
-      loadingResetImage();
-      setLoading(true);
-      for (let i = 0; i < locationInfos.length; i++) {
-        const countryCode = _.findKey(lensCountryData, function (o) {
-          return o === locationInfos[i].country;
+  try {
+    loadingResetImage();
+    setLoading(true);
+    for (let i = 0; i < locationInfos.length; i++) {
+      const countryCode = _.findKey(lensCountryData, function (o) {
+        return o === locationInfos[i].country;
+      });
+      try {
+        const uri = `${setting.backend}/shopping/${countryCode}/${locationInfos[i].pointName}`;
+        console.log("request url", uri);
+        let response = await axios.post(uri, sendData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
         });
-        let response;
-        try {
-          let formdata = new FormData();
-          formdata.append("object", image);
-          response = await axios.post(
-            `${setting.backend}/shopping/${countryCode}/${locationInfos[i].locationName}`,
-            formdata
-          );
-          if (response.data.error) throw response.data.error;
+        if (response.data.error) {
+          throw response.data.error;
+        }
+        if (
+          response.data.visual_matches !== undefined &&
+          response.data.visual_matches.length > 0
+        ) {
           let visual_matches = response.data.visual_matches.map((el) => {
             return {
               ...el,
-              rating: el.rating ? el.rating : 0,
-              reviews: el.reviews ? el.reviews : 0,
-              usd_price: el.price
-                ? Number(
-                    (
-                      el.price.extracted_value /
-                      rateData[
-                        _.findKey(currencyData, function (o) {
-                          return (
-                            o.symbol === el.price.currency ||
-                            o.symbol === el.price.value.split(" ")[0]
-                          );
-                        })
-                      ]
-                    ).toFixed(2)
-                  )
-                : Number(0),
-              // real_price: el.price
-              //   ? el.price.extracted_value.toString() +
-              //     " " +
-              //     (el.price.currency === "$"
-              //       ? "USD"
-              //       : locationInfos[i].currencyInfo.name)
-              //   : "",
-              real_price: el.price
-                ? // ? el.price.currency + " " + el.price.extracted_value.toString()
-                  el.price.value
-                : "",
+              rating: el.rating !== undefined ? el.rating : 0,
+              reviews: el.reviews !== undefined ? el.reviews : 0,
+              usd_price:
+                el.price !== undefined
+                  ? Number(
+                      (
+                        el.price.extracted_value /
+                        rateData[
+                          _.findKey(currencyData, function (o) {
+                            return (
+                              o.symbol === el.price.currency ||
+                              o.symbol === el.price.value.split(" ")[0]
+                            );
+                          })
+                        ]
+                      ).toFixed(2)
+                    )
+                  : Number(0),
+              real_price: el.price !== undefined ? el.price.value : "",
               locationInfo: i + 1,
             };
           });
           data = [...data, ...visual_matches];
-        } catch (error) {
-          console.log(error);
-          const errorMessage =
-            typeof error === "string"
-              ? error
-              : error.response
-              ? error.response.data.error
-              : `Google doesn't support "${locationInfos[i].locationName}".`;
-          alert(errorMessage);
         }
+      } catch (error) {
+        console.log("fetch error", error);
+        const errorMessage =
+          typeof error === "string"
+            ? error
+            : error.response
+            ? error.response.data.error
+            : `Google doesn't support "${locationInfos[i].pointName}".`;
+        Alert.alert("Fetch Products Error", errorMessage);
       }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      // setSearchResult({ image_related_results: data });
-      // setTimeout(() => {
-      sorterByFunc(data);
-      setLoading(false);
-      // }, 150);
     }
+  } catch (error) {
+    console.log(error);
+  } finally {
+    // setSearchResult({ image_related_results: data });
+    // setTimeout(() => {
+    console.log(data);
+    sorterByFunc(data);
+    setLoading(false);
+    // }, 150);
   }
-}
-
-export function saveImage(imagelink) {
-  return new Promise(async (resolve, reject) => {
-    try {
-      const response = await axios.post(
-        `${setting.backend}/shopping/saveimage`,
-        {
-          imageUrl: imagelink,
-        }
-      );
-      resolve(response.data.imagePath);
-    } catch (error) {
-      alert("We can't use the link. Please insert another link");
-    }
-  });
 }

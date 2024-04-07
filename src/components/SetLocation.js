@@ -52,6 +52,7 @@ export default function LocationSelect({
   };
 
   const onChooseLocation = () => {
+    console.log("choosed location info", locationInfo);
     setLocationInfos([...locationInfos, locationInfo]);
   };
 
@@ -61,12 +62,13 @@ export default function LocationSelect({
         const locationInfo = await getLocationInfo({
           latitude: currentRegion.latitude,
           longitude: currentRegion.longitude,
+          rates,
         });
         console.log("selected locaiton info", locationInfo);
         setCountryName(locationInfo.country);
         setPointLocationName(locationInfo.pointName);
         locationInfo.currency
-          ? setCurrencyRate(rates[locationInfo.currency.name])
+          ? setCurrencyRate(locationInfo.currency.rate)
           : setCurrencyRate("");
         setLocationInfo(locationInfo);
       } catch (err) {}

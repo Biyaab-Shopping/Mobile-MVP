@@ -6,6 +6,14 @@ export const locationInfosState = atom({
 });
 
 export const ratesState = atom({
-  key: "currencyRates",
+  key: "ratesState",
   default: {},
+});
+
+export const searchResultState = atom({
+  key: "searchResultState",
+  default: {
+    shopping_results: [],
+    image_related_results: [],
+  },
 });

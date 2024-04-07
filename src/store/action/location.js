@@ -5,7 +5,7 @@ import _ from "lodash";
 import currencyData from "../../../constant/currency-symbols-main.json";
 import axios from "axios";
 
-export const getLocationInfo = ({ latitude, longitude }) => {
+export const getLocationInfo = ({ latitude, longitude, rates }) => {
   return new Promise(async (resolve, reject) => {
     try {
       const response = await fetch(
@@ -47,7 +47,7 @@ export const getLocationInfo = ({ latitude, longitude }) => {
           return o.name === country;
         });
 
-        const countryInfo = await getCountryInfo(country);
+        const countryInfo = await getCountryInfo(country, rates);
 
         resolve({
           coordinate: {
@@ -95,7 +95,7 @@ export const getCoordinateFromAddress = (address) => {
   });
 };
 
-const getCountryInfo = async (countryFullName) => {
+const getCountryInfo = async (countryFullName, rates) => {
   try {
     const response = await axios.get(
       `https://restcountries.com/v3.1/name/${countryFullName}`
@@ -111,6 +111,7 @@ const getCountryInfo = async (countryFullName) => {
       currency: {
         name: currencyName,
         symbol: countryInfo.currencies[currencyName].symbol,
+        rate: rates[currencyName],
       },
     };
   } catch (error) {
