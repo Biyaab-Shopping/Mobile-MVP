@@ -93,7 +93,7 @@ function Home() {
         isVisible={modalVisible}
         onToogleModalVisible={onToogleModalVisible}
       />
-      <StatusBar style={mode === "text" ? "auto" : "light"} hidden />
+      <StatusBar hidden={false} style="dark" />
       {mode === "text" && (
         <>
           <Header onToogleModalVisible={onToogleModalVisible} />

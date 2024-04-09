@@ -201,7 +201,7 @@ export default function ImageSearch({ onToogleMode }) {
             </View>
           </View>
         )}
-        <StatusBar hidden={false} />
+        <StatusBar hidden={false} barStyle={"light-content"} />
       </View>
     </ImageSearchContext.Provider>
   );
