@@ -3,21 +3,22 @@ import { IconButton } from "./components/IconButton";
 import { useContext } from "react";
 import { EditorContext } from "./context/editor";
 // import { usePerformCrop } from "./customHooks/usePerformCrop";
+import { useChangedCrop } from "./customHooks/useChangedCrop";
 // import { useRecoilState } from "recoil";
 // import { isEditState } from "./Store";
 
 function ControlBar() {
   // const [isEdit, setIsEdit] = useRecoilState(isEditState);
-  const {
-    onBackPress,
-    // onSave
-  } = useContext(EditorContext);
+  const { onBackPress, onSave } = useContext(EditorContext);
   // const performCrop = usePerformCrop();
+  const changedCropCheck = useChangedCrop();
 
-  // const onEditDone = async () => {
-  //   await performCrop();
-  //   setIsEdit(true);
-  // };
+  const onEditDone = async () => {
+    // await performCrop();
+    const imageData = await changedCropCheck();
+    onSave(imageData);
+    // setIsEdit(true);
+  };
 
   return (
     <View style={styles.container}>
@@ -36,6 +37,7 @@ function ControlBar() {
       ) : (
         <IconButton iconID="done" text="Save" onPress={onSave} />
       )} */}
+      <IconButton iconID="image-search" text="Search" onPress={onEditDone} />
     </View>
   );
 }

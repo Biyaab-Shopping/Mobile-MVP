@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Image, Pressable, TextInput, View } from "react-native";
+import { useState } from "react";
+import { Image, TouchableOpacity, TextInput, View } from "react-native";
 
 import zoomInIcon from "../../assets/images/zoom_icon.png";
 
@@ -24,14 +24,15 @@ export default function SearchInput({
         value={inputValue}
         onChangeText={setInputValue}
         className={`h-[30px] grow w-[${width - 90}px]`}
+        onSubmitEditing={onHandleInputValue}
       ></TextInput>
-      <Pressable onPress={onHandleInputValue}>
+      <TouchableOpacity onPress={onHandleInputValue}>
         <Image
           source={zoomInIcon}
           alt="zoom icon"
           className="w-[20px] h-[20px]"
         ></Image>
-      </Pressable>
+      </TouchableOpacity>
       {addiontionalButton}
     </View>
   );

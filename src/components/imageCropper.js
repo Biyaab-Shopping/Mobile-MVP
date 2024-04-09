@@ -1,10 +1,10 @@
 import { ImageEditor } from "./imageCropper/index";
 
-export default function ImageCropper({ uri, onCancelCrop }) {
+export default function ImageCropper({ image, onCancelCrop, onChangeCrop }) {
   return (
     <ImageEditor
-      imageUri={uri}
-      fixedAspectRatio={4 / 3}
+      imageUri={image.uri}
+      fixedAspectRatio={null}
       minimumCropDimensions={{
         width: 50,
         height: 50,
@@ -13,11 +13,12 @@ export default function ImageCropper({ uri, onCancelCrop }) {
         console.log("onEditingCancel");
         onCancelCrop();
       }}
-      onEditingComplete={(image) => {
-        console.log(image);
-      }}
-      onCropChnage={(image) => {
-        console.log("crop is changed: ", image);
+      // onEditingComplete={(image) => {
+      //   console.log(image);
+      // }}
+      onCropChnage={(croppedImage) => {
+        console.log("crop is changed: ", croppedImage);
+        onChangeCrop(croppedImage);
       }}
     />
   );
