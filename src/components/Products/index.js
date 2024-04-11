@@ -35,15 +35,19 @@ export default function ProductsPart() {
   }, [sorterBy, sorter]);
 
   const onChangeSorterBy = (item) => {
-    setLoading(true);
-    setDisplayData([]);
-    setSorterBy(item.value);
+    if(displayData.length>0){
+      setLoading(true);
+      setDisplayData([]);
+      setSorterBy(item.value);
+    }
   };
 
   const onToogleSorter = () => {
-    setLoading(true);
-    setDisplayData([]);
-    setSorter(!sorter);
+    if(displayData.length>0){
+      setLoading(true);
+      setDisplayData([]);
+      setSorter(!sorter);
+    }
   };
 
   return (

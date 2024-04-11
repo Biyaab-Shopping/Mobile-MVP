@@ -88,7 +88,7 @@ function Home() {
   }, [searchResult]);
 
   return (
-    <ScrollView className="w-screen h-screen relative" ref={scrollRef}>
+    <ScrollView className="w-screen h-screen relative" ref={scrollRef} bounces={false}>
       <LocationSelect
         isVisible={modalVisible}
         onToogleModalVisible={onToogleModalVisible}

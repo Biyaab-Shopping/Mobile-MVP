@@ -152,7 +152,7 @@ export async function fetchImageRelatedData(
     // setTimeout(() => {
     console.log(data);
     sorterByFunc(data);
-    setLoading(false);
+    // setLoading(false);
     // }, 150);
   }
 }

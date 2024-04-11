@@ -25,14 +25,7 @@ import ProductsPart from "./Products";
 
 export default function ImageSearch({ onToogleMode }) {
   const {
-    loading,
     setLoading,
-    displayData,
-    setDisplayData,
-    sorter,
-    setSorter,
-    sorterBy,
-    setSorterBy,
     sorterByFunc,
     loadingReset,
   } = useContext(HomePageContext);
@@ -41,7 +34,7 @@ export default function ImageSearch({ onToogleMode }) {
 
   const [image, setImage] = useState(null);
   const [croppedImage, setCroppedImage] = useState(null);
-  const [type, setType] = useState(CameraType.back);
+  const [type,] = useState(CameraType.back);
   const [permission, requestPermission] = Camera.useCameraPermissions();
   const [camera, setCamera] = useState(null);
 
@@ -53,19 +46,23 @@ export default function ImageSearch({ onToogleMode }) {
   // }
 
   const pickImage = async () => {
-    // No permissions request is necessary for launching the image library
-    let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.All,
-      allowsEditing: false,
-      // aspect: [4, 3],
-      // quality: 1,
-    });
+    try {
+      let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.All,
+        allowsEditing: false,
+        // aspect: [4, 3],
+        // quality: 1,
+      });
+      console.log(result)
 
-    console.log(result.assets[0]);
-
-    if (!result.canceled) {
-      setImage(result.assets[0]);
+      if (!result.canceled) {
+        setImage(result.assets[0]);
+      }
+    } catch (error) {
+      Alert.alert('Warning', "The image isn't loaded. Please use another image.")
+      console.log(error)
     }
+    // No permissions request is necessary for launching the image library
   };
 
   // useEffect(() => {
@@ -81,6 +78,7 @@ export default function ImageSearch({ onToogleMode }) {
   };
   const onCancelCrop = () => {
     setImage(null);
+    loadingReset()
   };
 
   if (!permission) {
@@ -139,24 +137,25 @@ export default function ImageSearch({ onToogleMode }) {
             ></Camera>
           </View>
         ) : (
-          <View className=" py-20 pb-[120px] px-5">
-            <ImageCropper
-              image={image}
-              onCancelCrop={onCancelCrop}
-              onChangeCrop={onChangeCrop}
-            />
+          <>
+            <View className="py-[20px] pb-[120px] px-5">
+              <ImageCropper
+                image={image}
+                onCancelCrop={onCancelCrop}
+                onChangeCrop={onChangeCrop}
+              />
+            </View>
             <BottomDrawer>
-              <ScrollView className="w-full h-full">
+              <ScrollView className="w-full h-full" bounces={false}>
                 <ProductsPart />
               </ScrollView>
             </BottomDrawer>
-          </View>
+          </>
         )}
 
         <View
-          className={`absolute top-[0px] pt-[10px] left-0 w-full h-20 flex-row  items-center px-2 ${
-            image === null && "bg-[#000000a0]"
-          }`}
+          className={`absolute top-[0px] left-0 w-full flex-row  items-center z-[2] px-2 ${image === null && "bg-[#000000a0]"
+            }  ${Platform.OS === 'android' ? 'pt-[10px]' : 'pt-[70px]'}`}
         >
           <IconButton
             type={image === null ? "Feather" : "MaterialIcons"}
@@ -164,8 +163,8 @@ export default function ImageSearch({ onToogleMode }) {
             onPress={
               image === null
                 ? () => {
-                    onToogleMode();
-                  }
+                  onToogleMode();
+                }
                 : onCancelCrop
             }
           />

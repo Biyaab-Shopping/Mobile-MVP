@@ -1,11 +1,12 @@
 import { styled } from "nativewind";
 import React, { useRef } from "react";
-import { Animated, Dimensions, PanResponder, View } from "react-native";
+import { Animated, Dimensions, PanResponder, Platform, View } from "react-native";
+import { IconButton } from "../IconButton";
 
 const { height, width } = Dimensions.get("window");
 
 export const DrawerState = {
-  Open: height - 125,
+  Open: Platform.OS==='android'? height - 125: height-160,
   Peek: 230,
   Closed: 0,
 };
@@ -69,7 +70,8 @@ const BottomDrawer = ({
 
   /* This event is triggered when the animated view is moving. We want the user to be able to drag/swipe up or down and the drawer should move simultaneously. */
   const onPanResponderMove = (_, { moveY }) => {
-    if (moveY < 100) return;
+    if (Platform.OS==='android'&&moveY < 100) return;
+    if (Platform.OS!=='android'&&moveY < 135) return;
     const val = movementValue(moveY);
     animateMove(y, val);
     // y.setValue(val)
@@ -101,6 +103,10 @@ const BottomDrawer = ({
     outputRange: [0, 25],
     extrapolate: "clamp",
   });
+  const onScrollBottom = () =>{
+    console.log('here')
+    animateMove(y, DrawerState.Closed)
+  }
   return (
     <Animated.View
       style={[
@@ -113,14 +119,17 @@ const BottomDrawer = ({
           bottom: -height + 100,
           /* Refers to y variable which changes as the user performs a gesture */
           transform: [{ translateY: y }],
-          zIndex: 50,
         },
       ]}
+      className='z-[10]'
       /* Refers to the PanResponder created above */
       {...panResponder.panHandlers}
     >
       {/* <HorizontalLine /> */}
-      <View className="mt-[25px] mx-0 mb-[15px] h-[1px] w-full bg-[#d3d3d3]" />
+      <View className="mt-[50px] mx-0 mb-[15px] h-[1px] w-full bg-[#d3d3d3]" />
+      <View className="absolute top-5 left-3 z-[11]">
+        <IconButton onPress= {onScrollBottom} iconID='down' type='AntDesign' size={24} color={"black"}/>
+      </View>
       {children}
     </Animated.View>
   );
