@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "biyaab-app",
-    "slug": "biyaab-app",
+    "slug": "biyaab",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -11,16 +11,24 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.superdragon1998118.biyaabapp"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "permissions": ["INTERNET"]
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ],
+      "package": "com.superdragon1998118.biyaabapp"
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
@@ -40,6 +48,12 @@
           "recordAudioAndroid": false
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8dbd0da1-fcba-4953-81fc-5f41e2d002b9"
+      }
+    },
+    "owner": "biyaabsearch"
   }
 }

@@ -24,17 +24,14 @@ import BottomDrawer from "./BottomDrawer/bottom-drawer";
 import ProductsPart from "./Products";
 
 export default function ImageSearch({ onToogleMode }) {
-  const {
-    setLoading,
-    sorterByFunc,
-    loadingReset,
-  } = useContext(HomePageContext);
+  const { setLoading, sorterByFunc, loadingReset } =
+    useContext(HomePageContext);
   const [rates] = useRecoilState(ratesState);
   const [locationInfos] = useRecoilState(locationInfosState);
 
   const [image, setImage] = useState(null);
   const [croppedImage, setCroppedImage] = useState(null);
-  const [type,] = useState(CameraType.back);
+  const [type] = useState(CameraType.back);
   const [permission, requestPermission] = Camera.useCameraPermissions();
   const [camera, setCamera] = useState(null);
 
@@ -53,14 +50,17 @@ export default function ImageSearch({ onToogleMode }) {
         // aspect: [4, 3],
         // quality: 1,
       });
-      console.log(result)
+      console.log(result);
 
       if (!result.canceled) {
         setImage(result.assets[0]);
       }
     } catch (error) {
-      Alert.alert('Warning', "The image isn't loaded. Please use another image.")
-      console.log(error)
+      Alert.alert(
+        "Warning",
+        "The image isn't loaded. Please use another image."
+      );
+      console.log(error);
     }
     // No permissions request is necessary for launching the image library
   };
@@ -78,7 +78,7 @@ export default function ImageSearch({ onToogleMode }) {
   };
   const onCancelCrop = () => {
     setImage(null);
-    loadingReset()
+    loadingReset();
   };
 
   if (!permission) {
@@ -146,7 +146,7 @@ export default function ImageSearch({ onToogleMode }) {
               />
             </View>
             <BottomDrawer>
-              <ScrollView className="w-full h-full" bounces={false}>
+              <ScrollView className="w-full h-full pb-2" bounces={false}>
                 <ProductsPart />
               </ScrollView>
             </BottomDrawer>
@@ -154,8 +154,9 @@ export default function ImageSearch({ onToogleMode }) {
         )}
 
         <View
-          className={`absolute top-[0px] left-0 w-full flex-row  items-center z-[2] px-2 ${image === null && "bg-[#000000a0]"
-            }  ${Platform.OS === 'android' ? 'pt-[10px]' : 'pt-[70px]'}`}
+          className={`absolute top-[0px] left-0 w-full flex-row  items-center z-[2] px-2 ${
+            image === null && "bg-[#000000a0]"
+          }  ${Platform.OS === "android" ? "pt-[40px]" : "pt-[70px]"}`}
         >
           <IconButton
             type={image === null ? "Feather" : "MaterialIcons"}
@@ -163,8 +164,8 @@ export default function ImageSearch({ onToogleMode }) {
             onPress={
               image === null
                 ? () => {
-                  onToogleMode();
-                }
+                    onToogleMode();
+                  }
                 : onCancelCrop
             }
           />

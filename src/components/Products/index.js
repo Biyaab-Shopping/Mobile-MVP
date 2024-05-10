@@ -35,7 +35,7 @@ export default function ProductsPart() {
   }, [sorterBy, sorter]);
 
   const onChangeSorterBy = (item) => {
-    if(displayData.length>0){
+    if (displayData.length > 0) {
       setLoading(true);
       setDisplayData([]);
       setSorterBy(item.value);
@@ -43,7 +43,7 @@ export default function ProductsPart() {
   };
 
   const onToogleSorter = () => {
-    if(displayData.length>0){
+    if (displayData.length > 0) {
       setLoading(true);
       setDisplayData([]);
       setSorter(!sorter);
@@ -51,7 +51,7 @@ export default function ProductsPart() {
   };
 
   return (
-    <View className="px-2">
+    <View className="px-2 pb-5">
       <View className="w-[100%] flex-row gap-2 items-center justify-end">
         <IconButton
           iconID={
