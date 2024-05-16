@@ -39,6 +39,7 @@ export default function LocationSelect({
   const [pointLocationName, setPointLocationName] = useState("");
   const [currencyRate, setCurrencyRate] = useState(null);
   const [locationInfo, setLocationInfo] = useState({});
+  const [locationInfoLoading, setLocationInfoLoading] = useState(false);
 
   const onSearchLocation = async (e) => {
     const locationName = e.nativeEvent.text;
@@ -52,6 +53,7 @@ export default function LocationSelect({
   };
 
   const onChooseLocation = () => {
+    if (locationInfoLoading) return;
     console.log("choosed location info", locationInfo);
     setLocationInfos([...locationInfos, locationInfo]);
   };
@@ -71,7 +73,10 @@ export default function LocationSelect({
           ? setCurrencyRate(locationInfo.currency.rate)
           : setCurrencyRate("");
         setLocationInfo(locationInfo);
-      } catch (err) {}
+      } catch (err) {
+      } finally {
+        setLocationInfoLoading(false);
+      }
     }
   };
 
@@ -82,7 +87,10 @@ export default function LocationSelect({
   };
 
   useEffect(() => {
-    if (isVisible) getLocationInfoFunc();
+    if (isVisible) {
+      getLocationInfoFunc();
+      setLocationInfoLoading(true);
+    }
   }, [currentRegion, isVisible]);
 
   const locationPart = useMemo(() => {

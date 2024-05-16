@@ -138,7 +138,11 @@ export default function ImageSearch({ onToogleMode }) {
           </View>
         ) : (
           <>
-            <View className="py-[20px] pb-[120px] px-5">
+            <View
+              className={`pt-[${
+                Platform.OS === "android" ? "80px" : "20px"
+              }] pb-[120px] px-5`}
+            >
               <ImageCropper
                 image={image}
                 onCancelCrop={onCancelCrop}
