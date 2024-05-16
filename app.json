@@ -11,9 +11,7 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.superdragon1998118.biyaabapp"
@@ -28,7 +26,12 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA"
       ],
-      "package": "com.superdragon1998118.biyaabapp"
+      "package": "com.superdragon1998118.biyaabapp",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBscWmNoIyjkXozj5vRflekolyP05ZigT0"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/images/favicon.png"

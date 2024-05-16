@@ -1,4 +1,4 @@
-import MapView, { Marker } from "react-native-maps";
+import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import { useContext, useEffect, useRef, useState } from "react";
 import { HomePageContext } from "../../context/home";
 
@@ -24,6 +24,8 @@ export default function MapComponent({ currentRegion, setCurrentRegion }) {
     const { coordinate, name } = event.nativeEvent;
     console.log("Clicked POI Name: ", name);
     console.log("Clicked POI Coordinate: ", coordinate);
+    const { latitude, longitude } = coordinate;
+    setCurrentRegion({ latitude, longitude });
   };
 
   const onPressMap = (event) => {
@@ -60,6 +62,7 @@ export default function MapComponent({ currentRegion, setCurrentRegion }) {
       pitchEnabled={false}
       cacheEnabled={false}
       userLocationCalloutEnabled={false}
+      provider={PROVIDER_GOOGLE}
     >
       <Marker coordinate={{ ...markerCoordinate }} />
     </MapView>
