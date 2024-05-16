@@ -5,6 +5,7 @@ import {
   Text,
   TextInput,
   View,
+  TouchableOpacity
 } from "react-native";
 // import MapView, { Marker } from "react-native-maps";
 import {
@@ -103,9 +104,8 @@ export default function LocationSelect({
           <Text>{index + 1}.</Text>
           <View className="mr-auto ml-2">
             <Text>{el.pointName}</Text>
-            <Text>{`currency: 1 USD -> ${rates[el.currency.name]} ${
-              el.currency.name
-            }`}</Text>
+            <Text>{`currency: 1 USD -> ${rates[el.currency.name]} ${el.currency.name
+              }`}</Text>
           </View>
           <Pressable>
             <IconButton
@@ -155,19 +155,20 @@ export default function LocationSelect({
       className="z-10"
     >
       <ModalContent className="bg-[#fff]">
-        <SafeAreaView className="">
-          <ScrollView className="w-full max-h-[50vh] bg-white overflow-auto">
-            <View className="mt-2">
-              <TextInput
-                className="w-full border-2 border-indigo-500 rounded shadow p-1"
-                placeholder="Please input location name..."
-                onSubmitEditing={onSearchLocation}
-              ></TextInput>
-            </View>
-            <MapComponent
-              setCurrentRegion={setCurrentRegion}
-              currentRegion={currentRegion}
-            />
+        {/* <SafeAreaView className=""> */}
+        <ScrollView className="w-full max-h-[50vh] bg-white">
+          <View className="mt-2">
+            <TextInput
+              className="w-full border-2 border-indigo-500 rounded shadow p-1"
+              placeholder="Please input location name..."
+              onSubmitEditing={onSearchLocation}
+            ></TextInput>
+          </View>
+          <MapComponent
+            setCurrentRegion={setCurrentRegion}
+            currentRegion={currentRegion}
+          />
+          <TouchableOpacity activeOpacity={1}>
             <View className="mt-2">
               <View className="flex-row">
                 <Text className="font-bold">Country: </Text>
@@ -187,8 +188,9 @@ export default function LocationSelect({
             </View>
 
             <View className="w-full mt-4">{locationPart}</View>
-          </ScrollView>
-        </SafeAreaView>
+          </TouchableOpacity>
+        </ScrollView>
+        {/* </SafeAreaView> */}
       </ModalContent>
     </Modal>
   );

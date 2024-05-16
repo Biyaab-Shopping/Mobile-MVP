@@ -14,6 +14,8 @@ export default function MapComponent({ currentRegion, setCurrentRegion }) {
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
   });
+
+  const [mounted, setMounted] = useState(false)
   const mapRef = useRef(null);
 
   const onRegionChange = (region, gesture) => {
@@ -38,6 +40,15 @@ export default function MapComponent({ currentRegion, setCurrentRegion }) {
   };
 
   useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted) return;
+    console.log("debug", {
+      ...currentMapRegion,
+      ...currentRegion
+    })
     mapRef.current.animateToRegion({
       ...currentMapRegion,
       ...currentRegion,
@@ -46,7 +57,8 @@ export default function MapComponent({ currentRegion, setCurrentRegion }) {
       latitude: currentRegion.latitude,
       longitude: currentRegion.longitude,
     });
-  }, [currentRegion]);
+  }, [currentRegion, mounted]);
+
 
   return (
     <MapView

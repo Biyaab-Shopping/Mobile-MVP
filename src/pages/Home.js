@@ -134,7 +134,9 @@ function Home() {
 export default HomeContextWrapper = () => {
   const [currentRegion, setCurrentRegion] = useState({
     latitude: 37.78825,
+    // latitudeDelta: 0.05426,
     longitude: -122.4324,
+    // longitudeDelta: 0.109061
   });
   const [, setRates] = useRecoilState(ratesState);
   const [searchResult, setSearchResult] = useRecoilState(searchResultState);
