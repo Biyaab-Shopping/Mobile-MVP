@@ -139,9 +139,8 @@ export default function ImageSearch({ onToogleMode }) {
         ) : (
           <>
             <View
-              className={`pt-[${
-                Platform.OS === "android" ? "80px" : "20px"
-              }] pb-[120px] px-5`}
+              className={`${Platform.OS === "android" ? "pt-[80px]" : "pt-[110px]"
+                } pb-[120px] px-5`}
             >
               <ImageCropper
                 image={image}
@@ -158,9 +157,8 @@ export default function ImageSearch({ onToogleMode }) {
         )}
 
         <View
-          className={`absolute top-[0px] left-0 w-full flex-row  items-center z-[2] px-2 ${
-            image === null && "bg-[#000000a0]"
-          }  ${Platform.OS === "android" ? "pt-[40px]" : "pt-[70px]"}`}
+          className={`absolute top-[0px] left-0 w-full flex-row  items-center z-[2] px-2 ${image === null && "bg-[#000000a0]"
+            }  ${Platform.OS === "android" ? "pt-[40px]" : "pt-[70px]"}`}
         >
           <IconButton
             type={image === null ? "Feather" : "MaterialIcons"}
@@ -168,8 +166,8 @@ export default function ImageSearch({ onToogleMode }) {
             onPress={
               image === null
                 ? () => {
-                    onToogleMode();
-                  }
+                  onToogleMode();
+                }
                 : onCancelCrop
             }
           />

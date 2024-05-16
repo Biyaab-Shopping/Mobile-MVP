@@ -7,6 +7,13 @@
       "developmentClient": true,
       "distribution": "internal"
     },
+    "development-simulator": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      }
+    },
     "preview": {
       "distribution": "internal"
     },
@@ -15,6 +22,12 @@
         "EXPO_PUBLIC_API_URL": "https://biyaab.com/api",
         "APP_ICON": "./assets/images/search.png",
         "APP_NAME": "Biyaab"
+      },
+      "android": {
+        "resourceClass": "medium"
+      },
+      "ios": {
+        "resourceClass": "large"
       }
     },
     "test": {

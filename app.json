@@ -11,10 +11,15 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.superdragon1998118.biyaabapp"
+      "bundleIdentifier": "com.superdragon1998118.biyaabapp",
+      "config": {
+        "googleMapsApiKey": "AIzaSyBscWmNoIyjkXozj5vRflekolyP05ZigT0"
+      }
     },
     "android": {
       "adaptiveIcon": {
