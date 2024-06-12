@@ -36,3 +36,4 @@ yarn-error.*
 # ignores all .env files
 .env*
 google-services.json
+.idea
