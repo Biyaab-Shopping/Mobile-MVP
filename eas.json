@@ -20,7 +20,7 @@
     "production": {
       "env": {
         "EXPO_PUBLIC_API_URL": "https://biyaab.com/api",
-        "APP_ICON": "./assets/images/search.png",
+        "APP_ICON": "./assets/images/icon.png",
         "APP_NAME": "Biyaab"
       },
       "android": {
@@ -33,7 +33,7 @@
     "test": {
       "env": {
         "EXPO_PUBLIC_API_URL": "https://biyaab.com/api",
-        "APP_ICON": "./assets/images/search.png",
+        "APP_ICON": "./assets/images/icon.png",
         "APP_NAME": "Biyaab(Test)"
       }
     }
