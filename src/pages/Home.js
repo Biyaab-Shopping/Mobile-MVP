@@ -88,7 +88,11 @@ function Home() {
   }, [searchResult]);
 
   return (
-    <ScrollView className="w-screen h-screen relative" ref={scrollRef} bounces={false}>
+    <ScrollView
+      className="w-screen h-screen relative"
+      ref={scrollRef}
+      bounces={false}
+    >
       <LocationSelect
         isVisible={modalVisible}
         onToogleModalVisible={onToogleModalVisible}
@@ -159,6 +163,7 @@ export default HomeContextWrapper = () => {
 
   useEffect(() => {
     if (mounted) {
+      console.log("mounted");
       getRatesFunc();
     }
   }, [mounted]);

@@ -5,7 +5,7 @@ import {
   Text,
   TextInput,
   View,
-  TouchableOpacity
+  TouchableOpacity,
 } from "react-native";
 // import MapView, { Marker } from "react-native-maps";
 import {
@@ -55,7 +55,7 @@ export default function LocationSelect({
 
   const onChooseLocation = () => {
     if (locationInfoLoading) return;
-    console.log("choosed location info", locationInfo);
+    console.log("chosen location info", locationInfo);
     setLocationInfos([...locationInfos, locationInfo]);
   };
 
@@ -89,8 +89,8 @@ export default function LocationSelect({
 
   useEffect(() => {
     if (isVisible) {
-      getLocationInfoFunc();
       setLocationInfoLoading(true);
+      getLocationInfoFunc();
     }
   }, [currentRegion, isVisible]);
 
@@ -104,8 +104,9 @@ export default function LocationSelect({
           <Text>{index + 1}.</Text>
           <View className="mr-auto ml-2">
             <Text>{el.pointName}</Text>
-            <Text>{`currency: 1 USD -> ${rates[el.currency.name]} ${el.currency.name
-              }`}</Text>
+            <Text>{`currency: 1 USD -> ${rates[el.currency.name]} ${
+              el.currency.name
+            }`}</Text>
           </View>
           <Pressable>
             <IconButton
@@ -140,6 +141,7 @@ export default function LocationSelect({
         <ModalFooter>
           <ModalButton
             text="Choose"
+            disabled={locationInfoLoading}
             bordered
             onPress={onChooseLocation}
             key="button-1"
