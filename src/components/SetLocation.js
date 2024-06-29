@@ -67,7 +67,7 @@ export default function LocationSelect({
           longitude: currentRegion.longitude,
           rates,
         });
-        console.log("selected locaiton info", locationInfo);
+        console.log("selected location info", locationInfo);
         setCountryName(locationInfo.country);
         setPointLocationName(locationInfo.pointName);
         locationInfo.currency
@@ -75,6 +75,7 @@ export default function LocationSelect({
           : setCurrencyRate("");
         setLocationInfo(locationInfo);
       } catch (err) {
+        console.error("Error getting location info:", err);
       } finally {
         setLocationInfoLoading(false);
       }
@@ -143,7 +144,10 @@ export default function LocationSelect({
             text="Choose"
             disabled={locationInfoLoading}
             bordered
-            onPress={onChooseLocation}
+            onPress={() => {
+              console.log("Choose button pressed");
+              onChooseLocation();
+            }}
             key="button-1"
           />
           <ModalButton
@@ -158,7 +162,7 @@ export default function LocationSelect({
     >
       <ModalContent className="bg-[#fff]">
         {/* <SafeAreaView className=""> */}
-        <ScrollView className="w-full max-h-[50vh] bg-white">
+        <ScrollView showsVerticalScrollIndicator={false} className="w-full max-h-[50vh] bg-white">
           <View className="mt-2">
             <TextInput
               className="w-full border-2 border-indigo-500 rounded shadow p-1"
