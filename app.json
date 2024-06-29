@@ -2,7 +2,7 @@
   "expo": {
     "name": "biyaab-app",
     "slug": "biyaab",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
@@ -11,15 +11,18 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.superdragon1998118.biyaabapp",
+      "bundleIdentifier": "com.superdragon.biyaabapp",
       "config": {
         "googleMapsApiKey": "AIzaSyBscWmNoIyjkXozj5vRflekolyP05ZigT0"
       }
     },
     "android": {
+      
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -29,7 +32,7 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA"
       ],
-      "package": "com.superdragon1998118.biyaabapp",
+      "package": "com.superdragon.biyaabapp",
       "config": {
         "googleMaps": {
           "apiKey": "AIzaSyBscWmNoIyjkXozj5vRflekolyP05ZigT0"

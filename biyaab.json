@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "biyaab-project-101",
+  "private_key_id": "599e389bf21d76f4c11578d9daf7471ee07f33a3",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCfct7Zs1Y6U0MR\n5/Ivxz8ZOWdDEbqRhByt2794bQGWkr8s3v/taSzEFAcwk5zT6Wyw5XX7KFkqdZ3K\nSrqU/lwjWgd65oLKv7rFa3aekP8Px3kmi+ia1GXNaBhtk4RruR3kgJpVvwjitZL6\n3p3mgvZyvc3M2NcxJ+bRDb5P07fqUt0IKW+qPmIe1hFVgApVcRnLrlPW4kq4ezDi\nNBPQl08j5hmUOn+y/oZTrYJrMvDF7ydHaGsfsAaO7UwmzVd/ylp/6SVB4bytk2sX\nFjJFs6I35EKNSySU4Pe1mGBTnOwVFWIfcSzc1iHfXAgN+Re+cxj79bCiK5Y99JHk\nFJq3AuutAgMBAAECggEAIhcJadKTpDcyfwTP7SKkjTRObVLASIXOKuaxZmIp5YM8\n7+9CmQP0T/y3N83LiSweMqjwg1DyVWddo8c74oiKcv133XEktAvvdu99pjO6cKl1\nb8YYZmf0VwkDNgRE2tIyf6z2MlB8ahonkU7gxAyqe8g0VLBku8v756TQVFlf+C9G\nNSO0DfOY0gRw3U4Nqx4rTgVsvMQeSNwScN9aoLQZlXhMLU7/ZmvkTnuwrIzpT1Tc\nQngtL2MPh4n9p6EXdDjhIWIXGCnM61tVj6bZrznRBOP6zh9iD4gl1AdT+mHp6+Li\nuCaTysCnbA8kOleUFKs9YMcXk8av5/bEq7Tchge2wQKBgQDUkwmELSn8K2DNBc4Q\ns1AOHBx8dKIENEylXgm+b2TVBKFcYi/6ooOo6WiEv46DNl5jb7yiXXOHmiwJbaCs\ncWiOeohjjpomkwPPxo/pfQV6jqrwRLSjKMhJnOLPivvjayFSXufO8zY5a3cGNxqR\nNVs7Jr72A6O3U6Wo/jrsvWjrwQKBgQDABYfkoA9kSndK3aqtNbKFOLLKtIn31dk1\nKrn5qUwM4dv/MNKrARmfB1OJK2j6jIQK51WgnhfPfqHJT1WQniZuF76qs9DjAWcP\nyK5rDsiiJFIUKr1kBa67kVT+JqL+CxY4fDkIdLx+T8XZ11kJ+i0sawNfo8YqNGoO\nnOoT3vMq7QKBgBJ9B2Lbmr839p9eVeHV9qyDfWbFriG3esMXPrm1bouob3Bdida+\ns7zJMDH7hyWaYPM9EKb+gcHVgub/Be55nqJlvd8K1BVuy/ISTwn7ubJDHlLvZtaa\nAXGFl6R9bhMFikxjvL2fIaQ02JFN0Z23ikvGvu0eu+qB9/KOygk1IB8BAoGANieZ\nKsZlcOB7gla/0vfI8D+MVRTTsFzUVGVHa/zuINf2BqOLVoUJ58rWKWJfygGlH7oc\ncR8FEhThpffE5vNjXTs/H7900wDLQy1S24ig1vGtYFipbzMXE3kqYj8dSs5vpuCJ\n6TObEXiIESblyqWO5e8MVYXH1pFPs+1XKuF+7QUCgYEArbaPQmmEShUTm59kJmqf\nP2nUhmt06jLRosN7R07ySCFiRiVD3OMFp0X/9dP1LYC/hc8ZhoWRJ7FRrrl1J7dt\nxuoLVgTgAq4LxoRtKJhfWpUg7ibvjlufNYZmRsetplsaI8SAnhqnFTBHvkql/FEU\nGgEVvMv3U0De5wujOrbPqW0=\n-----END PRIVATE KEY-----\n",
+  "client_email": "biyaab-play-console-sa@biyaab-project-101.iam.gserviceaccount.com",
+  "client_id": "105562512151648390908",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/biyaab-play-console-sa%40biyaab-project-101.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
