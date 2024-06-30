@@ -19,6 +19,7 @@
       "distribution": "internal"
     },
     "production": {
+      "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_URL": "https://biyaab.com/api",
         "APP_ICON": "./assets/images/icon.png",
