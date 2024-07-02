@@ -151,7 +151,7 @@ export default function LocationSelect({
             key="button-1"
           />
           <ModalButton
-            text="CANCEL"
+            text="Close"
             bordered
             onPress={onToogleModalVisible}
             key="button-2"
@@ -162,7 +162,10 @@ export default function LocationSelect({
     >
       <ModalContent className="bg-[#fff]">
         {/* <SafeAreaView className=""> */}
-        <ScrollView showsVerticalScrollIndicator={false} className="w-full max-h-[50vh] bg-white">
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          className="w-full max-h-[50vh] bg-white"
+        >
           <View className="mt-2">
             <TextInput
               className="w-full border-2 border-indigo-500 rounded shadow p-1"
