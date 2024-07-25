@@ -3,8 +3,8 @@ import "react-native-gesture-handler";
 import { useRecoilState } from "recoil";
 import _ from "lodash";
 
-import { StatusBar } from "expo-status-bar";
-import { Alert, Image, TouchableOpacity, ScrollView, View } from "react-native";
+// import { StatusBar } from "expo-status-bar";
+import { Alert, Image, TouchableOpacity, ScrollView, View, Platform } from "react-native";
 // import { useScrollToTop } from "@react-navigation/native";
 //components
 import Header from "../components/Header";
@@ -27,6 +27,7 @@ import "../../assets/main.css";
 //images
 import lensIcon from "../../assets/images/lens.png";
 import mapImage from "../../assets/images/map.png";
+import { StatusBar } from "react-native";
 
 function Home() {
   const [locationInfos] = useRecoilState(locationInfosState);
@@ -46,6 +47,11 @@ function Home() {
   const scrollRef = useRef(null);
 
   // useScrollToTop(scrollRef);
+
+
+useEffect(() => {
+  Platform.OS == 'android' && StatusBar.setBackgroundColor(modalVisible ? "rgba(0,0,0,0.5)" : "transparent");
+}, [modalVisible])
 
   const onToogleModalVisible = () => {
     setModalVisible(!modalVisible);
@@ -93,11 +99,14 @@ function Home() {
       ref={scrollRef}
       bounces={false}
     >
+     {
+      modalVisible &&
       <LocationSelect
-        isVisible={modalVisible}
-        onToogleModalVisible={onToogleModalVisible}
-      />
-      <StatusBar hidden={false} style="dark" />
+      isVisible={modalVisible}
+      onToogleModalVisible={onToogleModalVisible}
+    />
+     }
+      {/* <StatusBar hidden={false} style="dark" /> */}
       {mode === "text" && (
         <>
           <Header onToogleModalVisible={onToogleModalVisible} />
