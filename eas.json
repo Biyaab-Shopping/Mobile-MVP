@@ -26,9 +26,11 @@
         "APP_NAME": "Biyaab"
       },
       "android": {
+        "image": "latest",
         "resourceClass": "medium"
       },
       "ios": {
+        "image": "latest",
         "resourceClass": "large"
       }
     },
