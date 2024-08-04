@@ -3,7 +3,11 @@ import { Image, Linking, Pressable, Text, View } from "react-native";
 import { AirbnbRating } from "react-native-ratings";
 
 export default function ProductItem({ el = {}, mode = "text", index = "" }) {
-  const onOpenLink = (link) => {
+  const onOpenLink = async (link) => {
+    if (!link) {
+      alert("Url is invalid");
+      return;
+    }
     Linking.openURL(link).catch((err) => {
       console.log("open link error", err);
     });
@@ -18,7 +22,7 @@ export default function ProductItem({ el = {}, mode = "text", index = "" }) {
       </Text>
       <View className="py-1">
         <Pressable
-          onPress={() => onOpenLink(el.product_link)}
+          onPress={() => onOpenLink(el?.product_link || el?.link)}
           className="w-full flex-row justify-center mt-2"
         >
           <Image
